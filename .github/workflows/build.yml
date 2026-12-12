@@ -17,6 +17,11 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npx electron-builder --win
+      - name: Rename artifacts
+        shell: bash
+        run: |
+          cd dist
+          for f in *\ *; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
       - uses: actions/upload-artifact@v4
         with:
           name: windows-exe
@@ -34,6 +39,11 @@ jobs:
       - run: npm ci
       - run: npx electron-builder --mac dmg
       - run: npx electron-builder --mac pkg
+      - name: Rename artifacts
+        shell: bash
+        run: |
+          cd dist
+          for f in *\ *; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
       - uses: actions/upload-artifact@v4
         with:
           name: macos-dmg-pkg
@@ -60,8 +70,11 @@ jobs:
           chmod +x gradlew
           bash gradlew assembleDebug
         working-directory: android
+      - name: Rename artifact
+        shell: bash
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Spatial-Audio-0.1.0-android.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/Spatial-Audio-0.1.0-android.apk
           if-no-files-found: error
