@@ -32,7 +32,8 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npx electron-builder --mac
+      - run: npx electron-builder --mac dmg
+      - run: npx electron-builder --mac pkg
       - uses: actions/upload-artifact@v4
         with:
           name: macos-dmg-pkg
