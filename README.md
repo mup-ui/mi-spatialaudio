@@ -7,13 +7,14 @@ Everything runs locally on your device. No uploads, no server.
 ## Features
 
 - Import MP3 files, or MP4 files whose audio gets extracted
-- Top-down stage with a draggable listener and a draggable sound source
-- Distance affects volume, muffle, and echo; very close sources distort
-- Keyframes so the source can move closer, circle, or drift away over time
-- Lo-fi quality control to make audio sound like an in-game recording
-- Presets: Clean, Game radio, Down the hall, Passing by
+- Warm, minimal stage with a draggable listener and up to six numbered sound sources
+- Distance affects volume and muffle; walls add extra muffling, attenuation and reflections
+- Draw walls on the stage that actually change the spatial audio (click a wall to remove it)
+- Keyframes per source so sounds can move closer, circle, or drift away over time
+- Effects rack: Reverb, Echo, Chorus, Flanger, Phaser, Tremolo, Distortion, Bitcrush, Telephone, Muffle, Bass, Treble, Compressor, Hiss, Rotate 8D
+- Presets: Clean, Game radio, Cave, Stadium, Old tape, Underwater, Passing by
 - Export to MP3, or to an MP4/WebM video with the stage visualized
-- Works with mouse and touch
+- Works with mouse and touch, nothing on screen is selectable by accident
 
 ## Apps
 
