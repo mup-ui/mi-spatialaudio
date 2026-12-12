@@ -17,7 +17,9 @@ Everything runs locally on your device. No uploads, no server.
 
 ## Apps
 
-Installers are built automatically by GitHub Actions on every push to main and on pull requests. Download them from the run's Artifacts section (Actions tab, pick the latest "Build apps" run):
+A ready Windows build is committed in this repo: [`releases/Spatial-Audio-0.1.0-windows-portable.exe`](releases/Spatial-Audio-0.1.0-windows-portable.exe). Download it and run, no installation needed.
+
+More installers are built automatically by GitHub Actions on every push to main and on pull requests. Download them from the run's Artifacts section (Actions tab, pick the latest "Build apps" run):
 
 - `windows-exe`: NSIS installer and a portable exe
 - `macos-dmg-pkg`: dmg and pkg for Intel and Apple Silicon. The builds are unsigned, so right-click > Open the first time on macOS
