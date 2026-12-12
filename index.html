@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spatial Audio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Spatial Audio</h1>
+  <div class="file-info">
+    <span id="fileName" class="file-name">No file loaded</span>
+    <button id="openBtn" class="btn">Open file</button>
+    <input id="fileInput" type="file" accept="audio/*,video/*" hidden>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-col">
+    <div id="stage" class="stage">
+      <svg class="link-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <line id="linkLine" x1="50" y1="50" x2="70" y2="65" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div id="listenerDot" class="dot listener"><span class="dot-label">You</span></div>
+      <div id="sourceDot" class="dot source"><span class="dot-label">Sound</span></div>
+    </div>
+    <p class="hint" id="stageHint">Drag the dots to place yourself and the sound. Farther away gets quieter, duller and more echoed. Very close starts to distort.</p>
+
+    <div id="timeline" class="timeline">
+      <canvas id="waveCanvas"></canvas>
+      <div id="playhead" class="playhead"></div>
+    </div>
+
+    <div class="transport">
+      <button id="playBtn" class="btn primary" disabled>Play</button>
+      <span id="timeLabel" class="time">0:00 / 0:00</span>
+      <div class="kf-actions">
+        <button id="addKfBtn" class="btn small" disabled>Add keyframe</button>
+        <button id="delKfBtn" class="btn small" disabled>Delete keyframe</button>
+        <button id="clearKfBtn" class="btn small" disabled>Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-col">
+    <div class="panel">
+      <span class="panel-label">Presets</span>
+      <div class="preset-row">
+        <button class="btn small preset" data-preset="clean">Clean</button>
+        <button class="btn small preset" data-preset="radio">Game radio</button>
+        <button class="btn small preset" data-preset="hall">Down the hall</button>
+        <button class="btn small preset" data-preset="passing">Passing by</button>
+      </div>
+
+      <label class="slider-row">
+        <span>Volume</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="90">
+        <span id="volumeVal" class="slider-val">90</span>
+      </label>
+      <label class="slider-row">
+        <span>Echo</span>
+        <input id="echoSlider" type="range" min="0" max="100" value="30">
+        <span id="echoVal" class="slider-val">30</span>
+      </label>
+      <label class="slider-row">
+        <span>Close distortion</span>
+        <input id="driveSlider" type="range" min="0" max="100" value="25">
+        <span id="driveVal" class="slider-val">25</span>
+      </label>
+      <label class="slider-row">
+        <span>Quality</span>
+        <input id="qualitySlider" type="range" min="0" max="100" value="100">
+        <span id="qualityVal" class="slider-val">100</span>
+      </label>
+      <p class="hint">Quality is a lo-fi control: lower it to make audio sound like a cheap in-game recording.</p>
+    </div>
+
+    <div class="panel">
+      <span class="panel-label">Export</span>
+      <div class="export-row">
+        <button id="exportMp3Btn" class="btn primary" disabled>Export MP3</button>
+        <button id="exportVideoBtn" class="btn" disabled>Export video</button>
+      </div>
+      <p id="status" class="status" role="status">Load an MP3 or MP4 to start.</p>
+      <p class="hint">Use headphones for the spatial effect. Video export records in real time, keep this tab visible.</p>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/lame.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
