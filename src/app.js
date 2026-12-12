@@ -446,7 +446,31 @@ function updatePlayBtn() {
   $('playBtn').textContent = state.playing ? 'Pause' : 'Play';
 }
 
-function saveBlob(blob, name) {
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+async function saveBlob(blob, name) {
+  const cap = window.Capacitor;
+  const FS = cap && cap.isNativePlatform && cap.isNativePlatform()
+    ? cap.Plugins && cap.Plugins.Filesystem
+    : null;
+  if (FS) {
+    try {
+      const data = await blobToBase64(blob);
+      await FS.writeFile({ path: name, data, directory: 'DOCUMENTS', recursive: true });
+      setStatus(`Saved to the Documents folder as ${name}.`);
+      return 'native';
+    } catch (e) {
+      setStatus('Saving to storage failed: ' + (e.message || e), true);
+      return 'native';
+    }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -454,6 +478,7 @@ function saveBlob(blob, name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return 'download';
 }
 
 async function renderSpatial() {
@@ -501,8 +526,8 @@ async function exportMp3() {
     }
     const end = enc.flush();
     if (end.length) chunks.push(new Uint8Array(end));
-    saveBlob(new Blob(chunks, { type: 'audio/mpeg' }), `${baseName()}.mp3`);
-    setStatus('MP3 saved to your downloads.');
+    const saved = await saveBlob(new Blob(chunks, { type: 'audio/mpeg' }), `${baseName()}.mp3`);
+    if (saved === 'download') setStatus('MP3 saved to your downloads.');
   } catch (e) {
     setStatus('MP3 export failed: ' + e.message, true);
   } finally {
@@ -641,8 +666,10 @@ async function exportVideo() {
     rec.stop();
     await stopped;
     const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-    saveBlob(new Blob(chunks, { type: mime.split(';')[0] }), `${baseName()}.${ext}`);
-    setStatus(ext === 'mp4' ? 'MP4 video saved.' : 'Video saved as WebM (this browser cannot record MP4).');
+    const saved = await saveBlob(new Blob(chunks, { type: mime.split(';')[0] }), `${baseName()}.${ext}`);
+    if (saved === 'download') {
+      setStatus(ext === 'mp4' ? 'MP4 video saved.' : 'Video saved as WebM (this browser cannot record MP4).');
+    }
   } catch (e) {
     if (rec && rec.state !== 'inactive') rec.stop();
     setStatus('Video export failed: ' + e.message, true);
