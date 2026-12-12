@@ -7,83 +7,88 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1>Spatial Audio</h1>
-  <div class="file-info">
-    <span id="fileName" class="file-name">No file loaded</span>
-    <button id="openBtn" class="btn">Open file</button>
+<header>
+  <h1>spatial audio</h1>
+  <div class="topbar">
+    <span id="fileName" class="filename"></span>
+    <button id="openBtn" class="btn">Open</button>
     <input id="fileInput" type="file" accept="audio/*,video/*" hidden>
   </div>
 </header>
 
-<main class="layout">
-  <section class="stage-col">
+<main>
+  <section class="left">
     <div id="stage" class="stage">
-      <svg class="link-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <line id="linkLine" x1="50" y1="50" x2="70" y2="65" vector-effect="non-scaling-stroke"/>
+      <svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g id="wallLines"></g>
+        <g id="linkLines"></g>
+        <line id="tempWall" x1="0" y1="0" x2="0" y2="0" class="temp-wall" style="display:none"/>
+        <polyline id="kfPath" class="kf-path" points="" style="display:none"/>
       </svg>
-      <div id="listenerDot" class="dot listener"><span class="dot-label">You</span></div>
-      <div id="sourceDot" class="dot source"><span class="dot-label">Sound</span></div>
+      <div id="listenerDot" class="dot listener"><i></i></div>
     </div>
-    <p class="hint" id="stageHint">Drag the dots to place yourself and the sound. Farther away gets quieter, duller and more echoed. Very close starts to distort.</p>
+
+    <div class="chips" id="sourceChips"></div>
+
+    <div class="row tools">
+      <button id="addSourceBtn" class="btn small">Add source</button>
+      <button id="wallBtn" class="btn small">Draw wall</button>
+      <button id="clearWallsBtn" class="btn small">Clear walls</button>
+    </div>
 
     <div id="timeline" class="timeline">
       <canvas id="waveCanvas"></canvas>
       <div id="playhead" class="playhead"></div>
     </div>
 
-    <div class="transport">
+    <div class="row transport">
       <button id="playBtn" class="btn primary" disabled>Play</button>
       <span id="timeLabel" class="time">0:00 / 0:00</span>
-      <div class="kf-actions">
-        <button id="addKfBtn" class="btn small" disabled>Add keyframe</button>
-        <button id="delKfBtn" class="btn small" disabled>Delete keyframe</button>
-        <button id="clearKfBtn" class="btn small" disabled>Clear</button>
-      </div>
+      <button id="addKfBtn" class="btn small" disabled>Keyframe</button>
+      <button id="delKfBtn" class="btn small" disabled>Remove keyframe</button>
+      <button id="clearKfBtn" class="btn small" disabled>No keyframes</button>
     </div>
   </section>
 
-  <section class="controls-col">
+  <section class="right">
     <div class="panel">
-      <span class="panel-label">Presets</span>
-      <div class="preset-row">
-        <button class="btn small preset" data-preset="clean">Clean</button>
-        <button class="btn small preset" data-preset="radio">Game radio</button>
-        <button class="btn small preset" data-preset="hall">Down the hall</button>
-        <button class="btn small preset" data-preset="passing">Passing by</button>
-      </div>
-
+      <div class="panel-head"><span class="panel-title">Master</span></div>
       <label class="slider-row">
         <span>Volume</span>
-        <input id="volumeSlider" type="range" min="0" max="100" value="90">
-        <span id="volumeVal" class="slider-val">90</span>
+        <input id="masterVolSlider" type="range" min="0" max="100" value="90">
+        <span id="masterVolVal" class="val">90</span>
       </label>
+    </div>
+
+    <div class="panel" id="sourcePanel">
+      <div class="panel-head">
+        <span id="sourceName" class="panel-title">Source</span>
+        <button id="removeSourceBtn" class="btn small danger">Remove</button>
+      </div>
       <label class="slider-row">
-        <span>Echo</span>
-        <input id="echoSlider" type="range" min="0" max="100" value="30">
-        <span id="echoVal" class="slider-val">30</span>
+        <span>Volume</span>
+        <input id="srcVolSlider" type="range" min="0" max="100" value="100">
+        <span id="srcVolVal" class="val">100</span>
       </label>
-      <label class="slider-row">
-        <span>Close distortion</span>
-        <input id="driveSlider" type="range" min="0" max="100" value="25">
-        <span id="driveVal" class="slider-val">25</span>
-      </label>
-      <label class="slider-row">
-        <span>Quality</span>
-        <input id="qualitySlider" type="range" min="0" max="100" value="100">
-        <span id="qualityVal" class="slider-val">100</span>
-      </label>
-      <p class="hint">Quality is a lo-fi control: lower it to make audio sound like a cheap in-game recording.</p>
     </div>
 
     <div class="panel">
-      <span class="panel-label">Export</span>
-      <div class="export-row">
-        <button id="exportMp3Btn" class="btn primary" disabled>Export MP3</button>
-        <button id="exportVideoBtn" class="btn" disabled>Export video</button>
+      <div class="panel-head"><span class="panel-title">Presets</span></div>
+      <div class="chips" id="presetChips"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Effects</span></div>
+      <div id="effectList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">Export</span></div>
+      <div class="row">
+        <button id="exportMp3Btn" class="btn primary" disabled>MP3</button>
+        <button id="exportVideoBtn" class="btn" disabled>Video</button>
       </div>
-      <p id="status" class="status" role="status">Load an MP3 or MP4 to start.</p>
-      <p class="hint">Use headphones for the spatial effect. Video export records in real time, keep this tab visible.</p>
+      <p id="status" class="status" role="status"></p>
     </div>
   </section>
 </main>
